@@ -1,0 +1,81 @@
+# This repository is documentation only.
+# These rules stop source code, design files and manufacturing files
+# from being committed by accident. Renders and photos (.png, .jpg) are fine.
+
+# Firmware source and builds
+*.ino
+*.c
+*.cpp
+*.h
+*.hpp
+*.py
+*.bin
+*.elf
+*.hex
+*.map
+build/
+
+# PCB design sources (Altium, KiCad, OrCAD, Eagle)
+*.SchDoc
+*.PcbDoc
+*.PrjPcb
+*.PrjPcbStructure
+*.SchLib
+*.PcbLib
+*.IntLib
+*.OutJob
+*.DsnWrk
+*.SchDocPreview
+*.PcbDocPreview
+*.kicad_sch
+*.kicad_pcb
+*.kicad_pro
+*.kicad_prl
+*.kicad_sym
+*.kicad_mod
+*.sch
+*.brd
+*.dsn
+*.opj
+History/
+__Previews/
+Project Logs*/
+Project Outputs*/
+
+# Manufacturing outputs and 3D models
+*.gbr
+*.gtl
+*.gbl
+*.gto
+*.gbo
+*.gts
+*.gbs
+*.gtp
+*.gbp
+*.gko
+*.gm1
+*.drl
+*.drr
+*.ipc
+*.step
+*.stp
+*.zip
+*.rar
+*.7z
+Gerber*/
+gerber*/
+
+# Documents that may contain schematics, BOMs or company data
+*.pdf
+*.xlsx
+*.xls
+*.csv
+*.docx
+*.doc
+
+# Secrets and system files
+.env
+*.key
+Thumbs.db
+desktop.ini
+.DS_Store
