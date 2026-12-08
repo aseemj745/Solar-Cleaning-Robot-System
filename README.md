@@ -10,17 +10,30 @@ I design the electronics and firmware for BECSA's solar panel cleaning robots: t
 
 ## In plain words
 
-Dust on solar panels cuts their output, and on a large site nobody can wash every row by hand every day. So each row of panels gets its own robot. It rides along the row between two end stops, called **HOME** and **END**, and brushes the panels as it goes.
+Dust on solar panels cuts their output, and on a large site nobody can wash every row by hand every day. So each row of panels gets its own robot. It rides along the row between two end stops, called **HOME** and **END**, and brushes the panels as it goes. The robot comes in two lengths, **4 m** and **2 m**, for wider and narrower rows.
 
 In the morning the site staff switch the robots on and press **START** on the remote. Every robot blinks its warning light, drives HOME → END → HOME (one cleaning cycle), and stops. If something is wrong, **E‑STOP** stops all of them at once. The remote's screen lists every robot: is it online, how strong is its signal, is it running, how many cycles has it done, and is it stuck.
 
 New to the system? Start with **[How a cleaning day works →](how-it-works.md)**
 
+## The robots
+
+<img src="images/robots/robot-4m-install.webp" alt="Two technicians placing a 4 m robot on a rooftop row of solar panels" width="100%">
+
+*Two technicians placing a 4 m robot on its row.*
+
+Both lengths carry the same controller board, firmware, 90 W motor and 24 V battery. Only the frame is shorter on the 2 m robot. The remote, the dashboards and everything in this repository work the same for both.
+
+| 4 m robot | 2 m robot |
+|---|---|
+| <img src="images/robots/robot-4m-on-roof.webp" alt="4 m robot parked on its row of solar panels" width="400"><br><img src="images/robots/robot-4m-render.webp" alt="Render of the 4 m robot with the brush under the frame" width="400"> | <img src="images/robots/robot-2m-on-roof.webp" alt="2 m robot on its row of solar panels" width="400"> |
+| On its row (top), and a render showing the brush under the frame (bottom) | The same controller, motor and battery on a shorter frame |
+
 ## The system
 
 | Part | What it does | Status |
 |---|---|---|
-| [Robot controller (RX)](rx-robot-controller/) | ESP32 board inside each robot. Drives the 90 W motor, treats HOME and END as hard stops, gets past obstacles or calls for help, counts cycles, talks to the remote over LoRa, has its own WiFi dashboard and firmware updates over the air | Production board designed · firmware `rxp-1.0.0` in bench testing |
+| [Robot controller (RX)](rx-robot-controller/) | ESP32 board inside each robot, 4 m or 2 m. Drives the 90 W motor, treats HOME and END as hard stops, gets past obstacles or calls for help, counts cycles, talks to the remote over LoRa, has its own WiFi dashboard and firmware updates over the air | Production board designed · firmware `rxp-1.0.0` in bench testing |
 | [Handheld remote (TX)](tx-remote/) | START and E‑STOP buttons plus a touch screen with every robot on the site. Two versions: 2.8" and 3.5" screen | Firmware `txp-1.0.0` running on both screens · link tests with robots next |
 | [LoRa link](lora-link.md) | The radio protocol between the remote and up to 32 robots: commands, confirmations, status, robot scan | Designed · identical on both sides |
 | [Bench testing](testing.md) | 13 test programs on the robot test board, 4 on Remote V1, plus display and touch tests | Done for the test boards · production tests running |
@@ -58,9 +71,10 @@ flowchart LR
 
 | | |
 |---|---|
+| 4 m · 2 m | two robot lengths, same controller, motor and battery |
 | 90 W · 24 V | brushed DC gearmotor, 24 V LiFePO4 battery |
-| 0.6–0.7 A / ~3.5 A | measured motor current running free / on constant load |
-| 15 h | endurance run on the test board: 5 h each direction, then 5 h of 20 s reversals, with no heating |
+| 0.6–0.7 A / ~3.5 A | measured motor current on the 4 m robot, running free / on constant load. The 2 m robot has less load |
+| 15 h | endurance run on the test board with the 4 m robot: 5 h each direction, then 5 h of 20 s reversals, with no heating |
 | 32 | robots one remote can list. New robots are found with a 16‑slot radio scan |
 | 3 + 5 | E‑STOP: 3 broadcasts, then up to 5 confirmation tries per robot |
 | 1,000 rows | event log kept in each robot's flash, with CSV download |
@@ -80,7 +94,7 @@ flowchart LR
 | <img src="hardware/tx-pcb/final/remote-front-3.5in.png" alt="2-button touch remote" width="200"> &nbsp; <img src="hardware/tx-pcb/final/remote-back.webp" alt="2-button touch remote, back" width="200"> | <img src="hardware/tx-pcb/earlier/v1-oled-remote-top-3d.png" alt="Remote V1 with 8 buttons" width="420"> |
 | 2‑button touch remote, front and back | Remote V1: 8 buttons and an OLED, built and tested |
 
-Photos of the robots and of the remote's screens running will be added.
+Photos of the robots are under [The robots](#the-robots). Photos of the remote's screens running will be added.
 
 ## Timeline
 
@@ -119,4 +133,5 @@ hardware/
   rx-pcb/                 ← robot controller PCB (final and earlier designs)
   tx-pcb/                 ← remote PCB (final and earlier designs)
 images/                   ← logo and shared pictures
+  robots/                 ← photos of the 4 m and 2 m robots
 ```

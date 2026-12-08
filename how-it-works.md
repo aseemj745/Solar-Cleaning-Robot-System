@@ -6,12 +6,17 @@ This page explains the system without electronics words. For the details, see th
 
 ## The robot
 
-- A frame about 4 m long that rides along one row of solar panels, with a brush underneath.
+- A frame that rides along one row of solar panels, with a brush underneath. It comes in two lengths, **4 m** and **2 m**, for wider and narrower rows. Everything else on this page is the same for both.
 - One 24 V gear motor moves it forward and back.
 - At each end of the row sits an **end stop** (a switch or a proximity sensor). The start end is called **HOME**, the far end **END**.
 - A 24 V LiFePO4 battery powers it. A solar input charges the battery.
 - On top there is a **warning light**. It blinks when the robot is about to move and stays on when the robot needs help.
 - On the robot itself there are three switches for the site technician: **MANUAL**, **FWD** and **REV**.
+
+| | |
+|---|---|
+| <img src="images/robots/robot-4m-on-roof.webp" alt="4 m robot on its row" width="400"> | <img src="images/robots/robot-2m-on-roof.webp" alt="2 m robot on its row" width="230"> |
+| The 4 m robot | The 2 m robot |
 
 ## A normal day
 

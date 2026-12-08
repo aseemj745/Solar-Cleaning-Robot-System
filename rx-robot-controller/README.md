@@ -14,6 +14,7 @@
 | Built with | ESP32 (Arduino core 3.x + ESP‑IDF APIs) · FreeRTOS · RadioLib · LittleFS · NVS · ESP‑IDF web server |
 | Size | ~4,400 lines of C with comments (one file per job). 81 % of one OTA app slot |
 | Powered | 24 V LiFePO4 battery, switched on for a cleaning cycle and off afterwards |
+| Robots | Both lengths, 4 m and 2 m: the same board, firmware, motor and battery |
 
 ## The hardware
 
@@ -37,7 +38,7 @@
 
 ## Safety design
 
-The robot is 4 m of moving frame on a roof, so safety rules come before every feature:
+The robot is 2 m or 4 m of moving frame on a roof, so safety rules come before every feature:
 
 - **End stops are absolute.** HOME and END stop the motor from an interrupt in microseconds and are checked again every millisecond in every mode. From a pressed end stop the robot may only move away from it.
 - **Motor off until told otherwise.** A pull‑down keeps the motor driver disabled through power‑up and reset. The first line of the firmware holds it off, and it is enabled only for a valid command.

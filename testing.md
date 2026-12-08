@@ -9,7 +9,7 @@ Before writing the production firmware, every block of the robot board was prove
 | Test | What it proved | What we learned |
 |---|---|---|
 | **T1** Motor driver | Both directions, PWM speed control and brake on the IFX007T H‑bridge | 2 kHz PWM drives the motor smoothly. 16 kHz stuttered at low duty, so 2 kHz became the default |
-| **T2** Soft start | Ramp from a low duty to full speed | The duty where the robot really moves (not just hums) depends on the robot length and load, so the start duty and ramp time are settings |
+| **T2** Soft start | Ramp from a low duty to full speed | The duty where the robot really moves (not just hums) depends on the robot length (4 m or 2 m) and load, so the start duty and ramp time are settings |
 | **T3** Buttons + auto cycle | Robot switches and the first HOME → END → HOME cycle | All three robot switches are latching: their position is the mode |
 | **T4** INA240 current | Shunt current sensing on the motor branch | The ESP32 ADC reads nothing below about 75 mV, so small currents are invisible with this sensor wiring. The motor PWM makes the current a pulse train, so the sampling is offset by a fraction of a period to measure the true average. Stall and trip detection, the sensor's real job, read fine |
 | **T5** WCS1600 current | A Hall‑effect sensor as the alternative | Compared with T4. The INA240 was chosen for the production board |
@@ -23,6 +23,8 @@ Before writing the production firmware, every block of the robot board was prove
 | **T13** Continuous loop | Endless HOME → END → HOME with cycle counting and the robot switches | Cycle log in flash. The robot must never drive toward a pressed end stop, not even briefly: that rule went straight into the production firmware |
 
 ## Measured results
+
+Measured on the 4 m robot. The 2 m robot uses the same motor and battery with less load.
 
 | Measurement | Result |
 |---|---|
